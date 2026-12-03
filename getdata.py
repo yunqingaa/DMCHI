@@ -5,6 +5,7 @@ from sklearn.preprocessing import MinMaxScaler
 from collections import Counter, defaultdict
 from scipy.stats import entropy
 import os
+import json
 
 def extract_ngram_features(sequence, n_list=[1, 2, 3]):
     ngram_all = []
@@ -65,8 +66,10 @@ def get_feature(dataset,log, original_trace_ids, dataset_name):
     print(f"\nvalid trace num:{num_traces}")
 
     trace_activities_str = ["-".join(act_list) for act_list in trace_activities]
-    seq_frequency = Counter(trace_activities_str)
-    valid_freq = [seq_frequency[seq] for seq in trace_activities_str]
+    # Global variant frequencies; count local frequencies after clustering.
+    sequence_keys = [tuple(acts) for acts in trace_activities]
+    seq_frequency = Counter(sequence_keys)
+    valid_freq = [seq_frequency[seq] for seq in sequence_keys]
 
     ngram_counter = defaultdict(int)
     for acts in trace_activities:
@@ -98,12 +101,19 @@ def get_feature(dataset,log, original_trace_ids, dataset_name):
     F = svd.fit_transform(fused_matrix)
     save_path = f'./product/multi_view_features_{dataset}.npz'
     os.makedirs('./product', exist_ok=True)
-    np.savez(save_path,
-             reduced=F,
-             real_ids=valid_trace_ids,
-             activities=trace_activities_str,
-             frequencies=valid_freq)
-    print("\nfeature saved")
+    activities_obj = np.array(trace_activities_str, dtype=object)
+
+    np.savez_compressed(
+        save_path,
+        reduced=F.astype(np.float32),
+        real_ids=np.array(valid_trace_ids, dtype=object),
+        activities=activities_obj,
+        activity_sequences_json=np.array(
+            [json.dumps(acts, ensure_ascii=False) for acts in trace_activities],
+            dtype=np.str_,
+        ),
+        frequencies=np.array(valid_freq, dtype=np.int32)
+    )
     return F, valid_trace_ids
 
 def readfile(dataset,filename):

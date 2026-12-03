@@ -1,6 +1,6 @@
 import numpy as np
 import json
-import Levenshtein
+from Levenshtein import distance
 from sklearn.cluster import KMeans
 from sklearn.metrics.pairwise import pairwise_distances
 from pm4py.objects.log.importer.xes import importer as xes_importer
@@ -9,14 +9,29 @@ from pm4py.objects.log.obj import EventLog
 import os
 
 os.makedirs("product", exist_ok=True)
+from collections import Counter
 
-def generate_fine_grained_clusters(dataset_name,OVER_CLUSTER_NUM, MIN_SAMPLES, MAX_AVG_DISTANCE):
-    os.makedirs("../result", exist_ok=True)
+def generate_fine_grained_clusters(dataset_name,OVER_CLUSTER_NUM=None, MIN_SAMPLES=3, MAX_AVG_DISTANCE=1.5):
+    os.makedirs("result", exist_ok=True)
     FEATURE_PATH = f"product/multi_view_features_{dataset_name}.npz"
-    data = np.load(FEATURE_PATH)
+    data = np.load(FEATURE_PATH, allow_pickle=True)
+
     F = data['reduced']
+
+    num_traces = F.shape[0]
+
+    if OVER_CLUSTER_NUM is None:
+        OVER_CLUSTER_NUM = get_adaptive_overcluster_num(num_traces)
+
+    print(f"✅ Feature loading complete | Total number of trajectories: {num_traces}")
+    print(f"📌 Adaptive Ko = {OVER_CLUSTER_NUM}")
+
     real_trace_ids = [str(tid) for tid in data['real_ids']]
-    trace_frequencies = [int(freq) for freq in data['frequencies']]
+    if 'activity_sequences_json' not in data:
+        raise ValueError("Regenerate features with getdata.py: activity_sequences_json is required")
+    activity_sequences = [json.loads(value) for value in data['activity_sequences_json']]
+    if len(activity_sequences) != num_traces or len(real_trace_ids) != num_traces:
+        raise ValueError("Feature rows, sequences and real_ids must be aligned")
 
     print(f"✅ Feature loading complete | Total number of trajectories: {F.shape[0]}")
     kmeans = KMeans(n_clusters=OVER_CLUSTER_NUM, random_state=42, n_init="auto")
@@ -35,8 +50,21 @@ def generate_fine_grained_clusters(dataset_name,OVER_CLUSTER_NUM, MIN_SAMPLES, M
         avg_dist = np.mean(distances)
         if avg_dist > MAX_AVG_DISTANCE:
             continue
-        cluster_result = [{real_trace_ids[idx]: trace_frequencies[idx]} for idx in sample_indices]
-        clusters_variants[str(new_cluster_id)] = cluster_result
+
+        variant_groups = {}
+        for idx in sample_indices:
+            sequence = tuple(activity_sequences[idx])
+            variant_groups.setdefault(sequence, []).append(real_trace_ids[idx])
+        variants = [
+            {"variant_id": f"v{i:03d}", "sequence": list(sequence),
+             "frequency": len(case_ids), "case_ids": case_ids,
+             "representative_trace_id": case_ids[0]}
+            for i, (sequence, case_ids) in enumerate(variant_groups.items(), 1)
+        ]
+        clusters_variants[str(new_cluster_id)] = {
+            "variants": variants,
+            "case_ids": [real_trace_ids[idx] for idx in sample_indices],
+        }
         new_cluster_id += 1
     CLUSTER_TEMP_PATH = f"product/clusters_variants_{dataset_name}.json"
     with open(CLUSTER_TEMP_PATH, 'w', encoding='utf-8') as f:
@@ -46,7 +74,7 @@ def generate_fine_grained_clusters(dataset_name,OVER_CLUSTER_NUM, MIN_SAMPLES, M
     print("=" * 60)
     return clusters_variants, CLUSTER_TEMP_PATH
 
-def load_trace_mapping(dataset_name):
+def load_trace_mapping(dataset_name, include_sequences=False):
     FEATURE_PATH = f"product/multi_view_features_{dataset_name}.npz"
     data = np.load(FEATURE_PATH, allow_pickle=True)
     real_ids = [str(tid) for tid in data['real_ids'].tolist()]
@@ -54,10 +82,15 @@ def load_trace_mapping(dataset_name):
     frequencies = [int(f) for f in data['frequencies'].tolist()]
     id2seq = {tid: seq for tid, seq in zip(real_ids, activities)}
     id2freq = {tid: freq for tid, freq in zip(real_ids, frequencies)}
+    if include_sequences:
+        if 'activity_sequences_json' not in data:
+            raise ValueError("Regenerate features with getdata.py: activity_sequences_json is required")
+        sequences = [json.loads(value) for value in data['activity_sequences_json']]
+        return id2seq, id2freq, dict(zip(real_ids, sequences))
     return id2seq, id2freq
 
 def calculate_edit_distance(seq1, seq2):
-    return Levenshtein.distance(seq1, seq2)
+    return distance(seq1, seq2)
 
 def sort_centroids_by_frequency(centro_by_cluster):
     centroid_sums = {label: sum(freq for _, freq in centroids) for label, centroids in centro_by_cluster.items()}
@@ -66,40 +99,62 @@ def sort_centroids_by_frequency(centro_by_cluster):
                      sorted_labels}
     return sorted_result
 
-def select_multi_centroids(data, k, threshold, id2seq, id2freq):
+def select_multi_centroids(data, k, min_ld, max_ld, id2seq, id2freq):
+    """
+    Paper-aligned multi-centroid selection.
+
+    Eq. (8): choose the first centroid by frequency dominance.
+    Eq. (11): add a new centroid only when, for every selected centroid h,
+    min_ld < Lev(candidate, h) < max_ld.
+    """
     centroids = {}
 
     for cluster_id, traces_list in data.items():
         all_traces = [(list(t.keys())[0], list(t.values())[0]) for t in traces_list]
 
+        # Keep one representative id for each unique activity sequence.
+        # If duplicate sequences exist, retain the one with the largest frequency.
         unique_seq = {}
         for tid, freq in all_traces:
             seq = id2seq[tid]
-            if seq not in unique_seq:
+            if seq not in unique_seq or freq > unique_seq[seq][1]:
                 unique_seq[seq] = (tid, freq)
-        unique_traces = list(unique_seq.values())
 
-        unique_traces.sort(key=lambda x: x[1], reverse=True)
+        candidates = list(unique_seq.values())
+        if not candidates:
+            centroids[cluster_id] = []
+            continue
 
-        selected = []
-        remaining = unique_traces.copy()
+        # Frequency dominance, with centrality as the tie breaker.
+        def avg_edit_to_others(item):
+            tid, _ = item
+            if len(candidates) <= 1:
+                return 0.0
+            seq = id2seq[tid]
+            dists = [calculate_edit_distance(seq, id2seq[other_tid])
+                     for other_tid, _ in candidates if other_tid != tid]
+            return float(np.mean(dists)) if dists else 0.0
 
-        while len(selected) < k and remaining:
-            base = remaining.pop(0)
-            base_seq = id2seq[base[0]]
-            selected.append(base)
+        candidates.sort(key=lambda x: (-x[1], avg_edit_to_others(x)))
 
-            temp_remaining = []
-            for trace in remaining:
-                trace_seq = id2seq[trace[0]]
-                dist = calculate_edit_distance(base_seq, trace_seq)
+        selected = [candidates[0]]
 
-                if dist <= threshold and len(selected) < k:
-                    selected.append(trace)
-                else:
-                    temp_remaining.append(trace)
+        # Structural diversity according to Eq. (11).
+        for cand in candidates[1:]:
+            if len(selected) >= k:
+                break
 
-            remaining = temp_remaining
+            cand_seq = id2seq[cand[0]]
+            valid = True
+            for sel in selected:
+                sel_seq = id2seq[sel[0]]
+                dist = calculate_edit_distance(cand_seq, sel_seq)
+                if not (min_ld < dist < max_ld):
+                    valid = False
+                    break
+
+            if valid:
+                selected.append(cand)
 
         centroids[cluster_id] = selected[:k]
 
@@ -126,26 +181,49 @@ def filter_and_save_log(centroid_data, dataset_name, raw_log_path):
     print(f"The centre of mass trajectory has been saved：{EXPORT_XES_PATH}")
     return EXPORT_XES_PATH
 
+def get_adaptive_overcluster_num(num_traces=None):
+    if num_traces < 5000:
+        return 20
+    elif num_traces < 20000:
+        return 50
+    else:
+        return 100
+
 def run_centroid_pipeline(
         dataset_name,
         RAW_XES_PATH,
-        OVER_CLUSTER_NUM=50,
+        OVER_CLUSTER_NUM=None,
         MIN_SAMPLES=3,
         MAX_AVG_DISTANCE=1.5,
-        K=3,
-        EDIT_DISTANCE_THRESHOLD=2
+        K=5,
+        MIN_LD=2,
+        MAX_LD=50
 ):
+    # if OVER_CLUSTER_NUM is None:
+    #     OVER_CLUSTER_NUM = get_adaptive_overcluster_num(dataset_name=dataset_name)
 
     print("\n" + "=" * 80)
-    print(f"🚀 【{dataset_name}】Operating parameters：Ko={OVER_CLUSTER_NUM}, p={K}, edit_thresh={EDIT_DISTANCE_THRESHOLD}")
+    print(f"🚀 【{dataset_name}】Operating parameters：Ko={OVER_CLUSTER_NUM}, p={K}, min_ld={MIN_LD}, max_ld={MAX_LD}")
     print("=" * 80)
 
     cluster_result, _ = generate_fine_grained_clusters(dataset_name, OVER_CLUSTER_NUM, MIN_SAMPLES, MAX_AVG_DISTANCE)
-    id2seq, id2freq = load_trace_mapping(dataset_name)
-    final_centroids = select_multi_centroids(cluster_result, K, EDIT_DISTANCE_THRESHOLD, id2seq, id2freq)
+    id2seq, id2freq, id2activities = load_trace_mapping(dataset_name, include_sequences=True)
+    # Adapt local variants to the existing selection interface and distance semantics.
+    selection_data = {
+        label: [{v["representative_trace_id"]: v["frequency"]} for v in cluster["variants"]]
+        for label, cluster in cluster_result.items()
+    }
+    final_centroids = select_multi_centroids(selection_data, K, MIN_LD, MAX_LD, id2seq, id2freq)
     CENTROID_JSON_PATH = f"product/centroids_result_{dataset_name}.json"
     with open(CENTROID_JSON_PATH, 'w', encoding='utf-8') as f:
-        json.dump(final_centroids, f, ensure_ascii=False, indent=2)
+        centroid_records = {}
+        for label, selected in final_centroids.items():
+            by_id = {v["representative_trace_id"]: v for v in cluster_result[label]["variants"]}
+            centroid_records[label] = [
+                {key: by_id[tid][key] for key in ("variant_id", "sequence", "frequency")}
+                for tid, _ in selected
+            ]
+        json.dump(centroid_records, f, ensure_ascii=False, indent=2)
 
     export_path = filter_and_save_log(final_centroids, dataset_name, RAW_XES_PATH)
 
@@ -168,8 +246,6 @@ if __name__ == "__main__":
             run_centroid_pipeline(
                 dataset_name=ds_name,
                 RAW_XES_PATH=ds_path,
-                OVER_CLUSTER_NUM=50,
-                K=3
             )
         else:
             print(f"【{ds_name}】The original log file does not exist:{ds_path}")
