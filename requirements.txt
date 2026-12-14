@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+scikit-learn
+pm4py
+python-Levenshtein
+torch
+networkx
+matplotlib

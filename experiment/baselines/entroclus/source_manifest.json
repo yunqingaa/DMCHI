@@ -1,0 +1,47 @@
+{
+  "archive_sha256": "36b9e1e575aa0be2bc43584dfdbe09d5e53043031fed3e95a79293b10ada5d57",
+  "paper": "Model-driven Stochastic Trace Clustering",
+  "authors": [
+    "Jari Peeperkorn",
+    "Johannes De Smedt",
+    "Jochen De Weerdt"
+  ],
+  "doi": "10.1016/j.is.2026.102697",
+  "files": [
+    {
+      "archive_path": "EntropicClustering-main/entroclus/__init__.py",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adapted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "EntropicClustering-main/entroclus/entropic_clustering.py",
+      "original_sha256": "57f41d1fd6294ce122f3f5740659ee355ecdf5c5b754f5d5f9ad2af9c56e9d61",
+      "adapted_sha256": "df5d29ad33f70271be3be7b74ceab864639e08a0343426188b0e62e2b2d80190"
+    },
+    {
+      "archive_path": "EntropicClustering-main/entroclus/entropic_clustering_utils.py",
+      "original_sha256": "5bf5fa8ac71edec753a0da9fcc9313392409020d6167ca25b96bc21bb0515360",
+      "adapted_sha256": "c2e3390d81714b65acc8fdf7a922b75bc6a349890bfc31705ccc61068519ac0c"
+    },
+    {
+      "archive_path": "EntropicClustering-main/entroclus/entropic_clustering_variants.py",
+      "original_sha256": "07d7220b31c4d5ae0d98b8c63375d5a53ab8513bb1b105ebb1691366569b0499",
+      "adapted_sha256": "305cf79939faf944f7f6ff6e05c2e56bfea0450f05eff44fefc7b88905802e67"
+    },
+    {
+      "archive_path": "EntropicClustering-main/entroclus/entropic_relevance.py",
+      "original_sha256": "8fcb93ddb520ef7421e3199ffef3f69f4b73483d0de6c0379cd8541e70ac9bff",
+      "adapted_sha256": "2a68aa19a7c9252a2fcb11292d1c007d074e5a3148ba4b263cf4e57a60fe550e"
+    },
+    {
+      "archive_path": "EntropicClustering-main/entroclus/utils.py",
+      "original_sha256": "cd7d8718d740975646052a21d69c5d97abd7a8556a37aa84aaf1d8cb44595d00",
+      "adapted_sha256": "cd7d8718d740975646052a21d69c5d97abd7a8556a37aa84aaf1d8cb44595d00"
+    }
+  ],
+  "changes": [
+    "Package-relative imports and normalized line endings",
+    "Close missing parenthesis in get_ER",
+    "Uniform random seed choice only when all initialization weights are zero"
+  ]
+}

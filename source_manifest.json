@@ -1,0 +1,296 @@
+{
+  "files": [
+    {
+      "source": "new/similarity_clustering.py",
+      "bundled": "new/similarity_clustering.py",
+      "sha256": "76d19a0f89e9006c7ce4d032ee94493087313cfccf93d0c5af269cb29ef47df7"
+    },
+    {
+      "source": "new/main.py",
+      "bundled": "new/main.py",
+      "sha256": "0f89c4092fa9306afe8eff887c94cc32b02786fa94d19d594d48e143f34f72ec"
+    },
+    {
+      "source": "new/test_similarity_clustering.py",
+      "bundled": "new/test_similarity_clustering.py",
+      "sha256": "b0f321a7a8336d8839f963b855df5a247c0b912e3fbf147ad74e079cff37ba4d"
+    },
+    {
+      "source": "new/README.md",
+      "bundled": "new/README.md",
+      "sha256": "75740b7ed50e4b1c521d3afed7636defcd5ebbfe40a89e0f704b5eced25f131d"
+    },
+    {
+      "source": "new/experiments.py",
+      "bundled": "new/experiments.py",
+      "sha256": "0f429de55115aa586fe15ad2d917eb7c8ee0ee3353d03ed91bf3be7c9b31152a"
+    },
+    {
+      "source": "new/test_experiments.py",
+      "bundled": "new/test_experiments.py",
+      "sha256": "cdf371c576e4f58be47a9ba651619e408fd23fb32ac59ed319c23991820ad6e3"
+    },
+    {
+      "source": "new/EXPERIMENTS.md",
+      "bundled": "new/EXPERIMENTS.md",
+      "sha256": "122e8e574a1f798aed399ceafa7eb95701fae659b29213afaf1e8cd066810e06"
+    },
+    {
+      "source": "new/dataset_identity.py",
+      "bundled": "new/dataset_identity.py",
+      "sha256": "71cf180ccfb2951afeb85f15008d172afa99ef63984970c6327783ab61a749a8"
+    },
+    {
+      "source": "new/run_baselines.py",
+      "bundled": "new/run_baselines.py",
+      "sha256": "c44d7a3c6fe0e628e8a803b2bb9fcdb6071a16b85e4956b15dc3b3cc7def6943"
+    },
+    {
+      "source": "new/view_diagnostics.py",
+      "bundled": "new/view_diagnostics.py",
+      "sha256": "4a1956073028d8555bd2fdfc5cbc528a9072084efd9ca0f795a10b25b851b37c"
+    },
+    {
+      "source": "new/ablation.py",
+      "bundled": "new/ablation.py",
+      "sha256": "44a3e04a0a83e934934a9b5fba654b9502e9c719cdfe97a116e5ed633857af62"
+    },
+    {
+      "source": "new/test_formal_ablation.py",
+      "bundled": "new/test_formal_ablation.py",
+      "sha256": "b957157caf4789468708754e4bc2f35c51a72a97bbaa1116f5d0bc944448ffed"
+    },
+    {
+      "source": "new/ABLATION.md",
+      "bundled": "new/ABLATION.md",
+      "sha256": "1c820ea8fc535634a950df8ee015d0a9d3be7229cf134fb82efe95892818c8bb"
+    },
+    {
+      "source": "new/selection_audit.py",
+      "bundled": "new/selection_audit.py",
+      "sha256": "a7f4f78afe7b02ab648be6f7e472ca1d5f86f1e53540a0aeb0c99ad362644977"
+    },
+    {
+      "source": "new/sensitivity.py",
+      "bundled": "new/sensitivity.py",
+      "sha256": "45b23c01a7267d7ef3461413ce70c3747cf88b48281a27a74cd8237a849e4c8e"
+    },
+    {
+      "source": "new/test_sensitivity.py",
+      "bundled": "new/test_sensitivity.py",
+      "sha256": "973cd7b4ea3da179f1481b5d530f588be61cf902d46891099f8ab7f0ad9a1264"
+    },
+    {
+      "source": "new/SENSITIVITY.md",
+      "bundled": "new/SENSITIVITY.md",
+      "sha256": "c13e0967621819575da845ce636fd9fbf656b7e94409ab9d6bf206359f1334c8"
+    },
+    {
+      "source": "new/evaluation_compat.py",
+      "bundled": "new/evaluation_compat.py",
+      "sha256": "a69081e8c278d1a0b5a6d99e3b438761a8cb4b0867fcb1a10cfac0b13d6f9050"
+    },
+    {
+      "source": "new/test_evaluation_compat.py",
+      "bundled": "new/test_evaluation_compat.py",
+      "sha256": "6703956448e1ade591c75fcd2b5de0706a30ad08f49b2142cf0b6345176d51cb"
+    },
+    {
+      "source": "new/run_cache.py",
+      "bundled": "new/run_cache.py",
+      "sha256": "82ca39fc504b348fc69910cb5c99109412a2d9444865992520679011361972a3"
+    },
+    {
+      "source": "new/test_run_cache.py",
+      "bundled": "new/test_run_cache.py",
+      "sha256": "7c0315ab502e58796553bd74ac79bfc0fd6d1cfe3dbd9e44f2ef179c7126b9cc"
+    },
+    {
+      "source": "new/DEDUPLICATION.md",
+      "bundled": "new/DEDUPLICATION.md",
+      "sha256": "b479844177b320458fc59c3570cfe58d07a906c6bcb07c2e70c8978825fcfae5"
+    },
+    {
+      "source": "new/resume_support.py",
+      "bundled": "new/resume_support.py",
+      "sha256": "4b10f274dc8717385ba40c9eb6903775d50344d668231eb21c99df128c3b0f5d"
+    },
+    {
+      "source": "new/test_resume.py",
+      "bundled": "new/test_resume.py",
+      "sha256": "7ff8f43ead9f3f59ab86a9a47d27738af8cb9dd897139e2ad54b87659b6c0ab4"
+    },
+    {
+      "source": "new/RESUME.md",
+      "bundled": "new/RESUME.md",
+      "sha256": "07d1feae515fca900be2dddbd804efa4464fcabf41fba982e913d633dc41ab3e"
+    },
+    {
+      "source": "new/ENTROPIC_BASELINE.md",
+      "bundled": "new/ENTROPIC_BASELINE.md",
+      "sha256": "6094cf125a640c5672874b5897d00dd78cac08200555cd822537180e661074a0"
+    },
+    {
+      "source": "new/time_end_to_end.py",
+      "bundled": "new/time_end_to_end.py",
+      "sha256": "05ca4b86c59f745747f144a827b8f0ff5973f4a008b50f0167c633d9e3716bac"
+    },
+    {
+      "source": "new/test_end_to_end_timing.py",
+      "bundled": "new/test_end_to_end_timing.py",
+      "sha256": "0740a943a566214c2f1ec9d097f63fad0504b7e3c7794661c0958cbd72da144e"
+    },
+    {
+      "source": "new/time_baselines.py",
+      "bundled": "new/time_baselines.py",
+      "sha256": "ef7661efd4f074ccfddfb8333b6f8a6e3f466bbcd83077d2780fb5ee1fc495af"
+    },
+    {
+      "source": "experiment/getdata.py",
+      "bundled": "experiment/getdata.py",
+      "sha256": "4671c6e6afeaae1e49d02921bbf82b8760eb16750e90e259274fbf58be5c91e0"
+    },
+    {
+      "source": "experiment/Hyper_Instance.py",
+      "bundled": "experiment/Hyper_Instance.py",
+      "sha256": "ab43e1a7c5c852f5ab2227b6985ec4913605f6409a086e1b7a76360d38f9195e"
+    },
+    {
+      "source": "experiment/build_graph.py",
+      "bundled": "experiment/build_graph.py",
+      "sha256": "d84cc34f0b658216eba8afa9fd4d7c4b5a3fa3f7f6833d1da3e9c60d9392a867"
+    },
+    {
+      "source": "experiment/population.py",
+      "bundled": "experiment/population.py",
+      "sha256": "d51ae3e02cf6616d0f35584f0eac8eb935a4516e2a8b2d7f851ac11f8df86e04"
+    },
+    {
+      "source": "experiment/trace_evaluation.py",
+      "bundled": "experiment/trace_evaluation.py",
+      "sha256": "eec37d1c787eecdb88f7d6adff3fca0d5fc6a78a859d0db1f8c18b97adc1ba3b"
+    },
+    {
+      "source": "experiment/run_management.py",
+      "bundled": "experiment/run_management.py",
+      "sha256": "892f66ced346ccc66caa9a37109bc2739b6d1fb4e7a6a63a9fffe4e14e6f1340"
+    },
+    {
+      "source": "experiment/external_baselines.py",
+      "bundled": "experiment/external_baselines.py",
+      "sha256": "9c76c5e51945c1b07c10aa6eb54651bf1b9dd65d3fec64305c918d23c969bbc7"
+    },
+    {
+      "source": "experiment/centroid_selection.py",
+      "bundled": "experiment/centroid_selection.py",
+      "sha256": "33bf7cdea84c3d171c2a79cb8a13ab290bd8d752a031eaf18188096ec08e3f21"
+    },
+    {
+      "source": "experiment/test_external_baselines.py",
+      "bundled": "experiment/test_external_baselines.py",
+      "sha256": "fdebb4bea81700cdc638674129fc05a53b0540b2b2962b0f4effc8cc7039a03e"
+    },
+    {
+      "source": "experiment/test_entropic_baseline.py",
+      "bundled": "experiment/test_entropic_baseline.py",
+      "sha256": "e7074a4370ac2cafc3f65bd10a62f0f79805282eae27826e2a13a8ca4b027dde"
+    },
+    {
+      "source": "experiment/test_run_management.py",
+      "bundled": "experiment/test_run_management.py",
+      "sha256": "e18aafd0a3af075a8172c2d0b796f753b7d0ec8fead356dafeede754d7f401c0"
+    },
+    {
+      "source": "experiment/baselines/__init__.py",
+      "bundled": "experiment/baselines/__init__.py",
+      "sha256": "8d830448a69432295f9623c83feb9dc20ccb8cfafd61db8098e2d268af6691e6"
+    },
+    {
+      "source": "experiment/baselines/sequence_kmedoids.py",
+      "bundled": "experiment/baselines/sequence_kmedoids.py",
+      "sha256": "0410921e4cedfdd26a420e63cb0285e56fa7bccd6fd1405ae413a759cf5280c2"
+    },
+    {
+      "source": "experiment/baselines/deep_clustering.py",
+      "bundled": "experiment/baselines/deep_clustering.py",
+      "sha256": "c8e3f276352cbaf7808fede2a37f541c9997879c70542d7fbfcf34c0e5e771af"
+    },
+    {
+      "source": "experiment/baselines/README.md",
+      "bundled": "experiment/baselines/README.md",
+      "sha256": "f5622793fecffe289c50696400e5b9f4582cbee731d15548505852eba0ebb522"
+    },
+    {
+      "source": "experiment/baselines/entropic.py",
+      "bundled": "experiment/baselines/entropic.py",
+      "sha256": "a871c23082502a84af8b3afbb5cfb6d8064561a859442fdd1adb679d96751635"
+    },
+    {
+      "source": "experiment/baselines/mtc_reference/README.md",
+      "bundled": "experiment/baselines/mtc_reference/README.md",
+      "sha256": "f9d8231d9667bd7f96404bd6894d5a025f0a265de3ba802b921eddaf1caba28d"
+    },
+    {
+      "source": "experiment/baselines/mtc_reference/source_manifest.json",
+      "bundled": "experiment/baselines/mtc_reference/source_manifest.json",
+      "sha256": "4f88a7d8d4bafa8ca00599990bf8f8c55f7c5848247c73f9f9f5bdb0f22bfdce"
+    },
+    {
+      "source": "experiment/baselines/mtc_reference/Cluster.py.txt",
+      "bundled": "experiment/baselines/mtc_reference/Cluster.py.txt",
+      "sha256": "96e5bffd918bf28cad4f8012bb2a5c607662d9c145d00059bb80271e2ca2d656"
+    },
+    {
+      "source": "experiment/baselines/mtc_reference/model.py.txt",
+      "bundled": "experiment/baselines/mtc_reference/model.py.txt",
+      "sha256": "db4182dcaa7847842660105f1f33e6853174a961938cedda50b51d32edc13236"
+    },
+    {
+      "source": "experiment/baselines/mtc_reference/getdata.py.txt",
+      "bundled": "experiment/baselines/mtc_reference/getdata.py.txt",
+      "sha256": "6e3c22f224793883068d391331d000f1b0ac530d30e2caedaa809502fbb93da9"
+    },
+    {
+      "source": "experiment/baselines/entroclus/__init__.py",
+      "bundled": "experiment/baselines/entroclus/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "experiment/baselines/entroclus/entropic_clustering.py",
+      "bundled": "experiment/baselines/entroclus/entropic_clustering.py",
+      "sha256": "df5d29ad33f70271be3be7b74ceab864639e08a0343426188b0e62e2b2d80190"
+    },
+    {
+      "source": "experiment/baselines/entroclus/entropic_clustering_utils.py",
+      "bundled": "experiment/baselines/entroclus/entropic_clustering_utils.py",
+      "sha256": "c2e3390d81714b65acc8fdf7a922b75bc6a349890bfc31705ccc61068519ac0c"
+    },
+    {
+      "source": "experiment/baselines/entroclus/entropic_clustering_variants.py",
+      "bundled": "experiment/baselines/entroclus/entropic_clustering_variants.py",
+      "sha256": "305cf79939faf944f7f6ff6e05c2e56bfea0450f05eff44fefc7b88905802e67"
+    },
+    {
+      "source": "experiment/baselines/entroclus/entropic_relevance.py",
+      "bundled": "experiment/baselines/entroclus/entropic_relevance.py",
+      "sha256": "2a68aa19a7c9252a2fcb11292d1c007d074e5a3148ba4b263cf4e57a60fe550e"
+    },
+    {
+      "source": "experiment/baselines/entroclus/utils.py",
+      "bundled": "experiment/baselines/entroclus/utils.py",
+      "sha256": "cd7d8718d740975646052a21d69c5d97abd7a8556a37aa84aaf1d8cb44595d00"
+    },
+    {
+      "source": "experiment/baselines/entroclus/source_manifest.json",
+      "bundled": "experiment/baselines/entroclus/source_manifest.json",
+      "sha256": "3b02178759dc963444aecde43e3c6e72e88dea50bb6c98d2f9aba6a5666a2293"
+    },
+    {
+      "source": "experiment/baselines/entroclus/README.md",
+      "bundled": "experiment/baselines/entroclus/README.md",
+      "sha256": "a19edaa8ef7ca9eeb5c46008bcc98837ff7356517a6aa0391e8fd0d6975954ea"
+    }
+  ],
+  "original_sources_unchanged": true,
+  "datasets_copied": false
+}

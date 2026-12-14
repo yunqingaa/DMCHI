@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "c3b44ae2b86fc4510e44a20c53b09052f07a9d167184dc7aa7c2ceb759b883d6",
+  "files_sha256": {
+    "Cluster.py": "96e5bffd918bf28cad4f8012bb2a5c607662d9c145d00059bb80271e2ca2d656",
+    "model.py": "db4182dcaa7847842660105f1f33e6853174a961938cedda50b51d32edc13236",
+    "getdata.py": "6e3c22f224793883068d391331d000f1b0ac530d30e2caedaa809502fbb93da9",
+    "README.md": "f9d8231d9667bd7f96404bd6894d5a025f0a265de3ba802b921eddaf1caba28d"
+  },
+  "repository": "https://github.com/cosmosnuo/MTC",
+  "paper_doi": "10.1109/TSC.2025.3577480",
+  "implementation": "PyTorch port of supplied three-view GCN architecture with disclosed fixes",
+  "not_replaced_by": "DMCHI encoders, constraints or hyper-instances",
+  "archived_reference_filenames": {
+    "Cluster.py": "Cluster.py.txt",
+    "model.py": "model.py.txt",
+    "getdata.py": "getdata.py.txt"
+  }
+}
